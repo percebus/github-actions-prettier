@@ -29,4 +29,3 @@ jobs:
     uses: percebus/github-actions-compliance/.github/workflows/codeql_analyze.yml@main
     with:
       language: actions
-      config-file: ./.github/codeql/codeql-config.yml
