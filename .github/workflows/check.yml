@@ -1,0 +1,53 @@
+name: "Re-usable: prettier check"
+
+on:
+  workflow_call: # SRC: https://docs.github.com/en/actions/using-workflows/reusing-workflows
+    secrets:
+      ssh-private-key:
+        description: ssh-private-key
+        required: false
+
+    inputs:
+      runs-on:
+        type: string
+        description: The type of machine to run on
+        required: false
+        default: ubuntu-latest
+
+      prettier-version:
+        type: string
+        description: prettier --version
+        required: false
+        # default: latest # TODO? or is this "too fresh"?
+        default: 3.10.3
+
+      prettier_glob:
+        type: string
+        description: file/dir/glob
+        required: false
+        default: "."
+      
+      prettier-check_cli_options:
+        type: string
+        description: prettier --check options
+        required: false
+        default: "--list-different"
+      
+permissions:
+  contents: read
+
+jobs:
+  prettier-check:
+    name: check
+    runs-on: ${{ inputs.runs-on }}
+    permissions:
+      contents: read
+    steps:
+      - uses: percebus/github-actions-common/.github/actions/checkout@main
+        with:
+          ssh-private-key: ${{ secrets.ssh-private-key }}
+
+      - uses: percebus/github-actions-node/.github/actions/setup@main
+
+      - name: prettier --check
+        run: npx prettier@${{ inputs.prettier-version }} ${{ inputs.prettier_glob }} --check ${{ inputs.prettier-check_cli_options }}

@@ -1,0 +1,38 @@
+{
+  "name": "github-actions-prettier",
+  "version": "0.1.0",
+  "description": "Re-usable GitHub actions & workflows for prettier",
+  "keywords": [
+    "github",
+    "actions",
+    "workflows",
+    "prettier",
+    "lint",
+    "format"
+  ],
+  "homepage": "https://github.com/percebus/github-actions-prettier#readme",
+  "bugs": {
+    "url": "https://github.com/percebus/github-actions-prettier/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/percebus/github-actions-prettier.git"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "JCystems",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "_prettier": "prettier .",
+    "prettier:write": "npm run _prettier -- --write",
+    "prettier:check": "npm run _prettier -- --check",
+    "lint": "npm run prettier:check",
+    "format": "npm run prettier:write",
+    "postformat": "npm run lint",
+    "pretest": "npm run lint",
+    "test": "exit 0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
