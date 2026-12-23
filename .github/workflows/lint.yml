@@ -16,5 +16,5 @@ permissions:
 
 jobs:
   prettier-check:
-    uses: ./.github/workflows/check.yml
     name: prettier
+    uses: ./.github/workflows/check.yml
