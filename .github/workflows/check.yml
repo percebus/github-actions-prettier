@@ -26,13 +26,13 @@ on:
         description: file/dir/glob
         required: false
         default: "."
-      
+
       prettier-check_cli_options:
         type: string
         description: prettier --check options
         required: false
         default: ""
-      
+
 permissions:
   contents: read
 
