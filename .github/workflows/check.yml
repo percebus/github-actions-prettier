@@ -31,7 +31,7 @@ on:
         type: string
         description: prettier --check options
         required: false
-        default: "--list-different"
+        default: ""
       
 permissions:
   contents: read
